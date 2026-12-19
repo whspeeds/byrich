@@ -55,7 +55,23 @@
   .nav-links a:hover{color:var(--ink);background:var(--surface2)}
   .parodi-pill{flex:none;font-family:"IBM Plex Mono";font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--gold-soft);color:#8a5d00;border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);padding:6px 10px;border-radius:999px}
   @media (prefers-color-scheme: dark){ .parodi-pill{color:#f2c14e} }
-  @media (max-width:680px){ .nav-links a:not(.keep){display:none} .nav .mark span.name{display:none} }
+  /* ---------- BURGER (mobile saja) ---------- */
+  .burger{display:none;flex:none;width:44px;height:44px;margin-left:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);align-items:center;justify-content:center;padding:0}
+  .burger svg{display:block;width:22px;height:22px}
+  .burger .icon-close{display:none}
+  .nav.open .burger .icon-open{display:none}
+  .nav.open .burger .icon-close{display:block}
+  .mobile-menu{display:none}
+  @media (max-width:680px){
+    .nav-links a:not(.keep){display:none}
+    .nav .mark span.name{display:none}
+    .burger{display:inline-flex}
+    .nav-links{margin-left:0}
+    .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:8px 20px 14px}
+    .nav.open .mobile-menu{display:block}
+    .mobile-menu a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;color:var(--ink)}
+    .mobile-menu a:hover{background:var(--surface2)}
+  }
 
   /* ---------- HERO ---------- */
   .hero{background:
@@ -254,6 +270,19 @@
       <a href="#faq" class="keep">FAQ</a>
       <span class="parodi-pill">AKUN PARODI</span>
     </div>
+    <button class="burger" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#atas">Beranda</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#harga">Harga</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontak">Kontak</a>
   </div>
 </nav>
 
@@ -653,6 +682,39 @@
       try { document.execCommand('copy'); done(); } catch(e){ fail(); }
       document.body.removeChild(ta);
     }
+  });
+
+  // Menu burger (mobile)
+  var nav = document.querySelector('.nav');
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function closeMenu(){
+    nav.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded','false');
+    burgerBtn.setAttribute('aria-label','Buka menu');
+  }
+  burgerBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var willOpen = !nav.classList.contains('open');
+    if (willOpen){
+      nav.classList.add('open');
+      burgerBtn.setAttribute('aria-expanded','true');
+      burgerBtn.setAttribute('aria-label','Tutup menu');
+    } else {
+      closeMenu();
+    }
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', function(e){
+    if (nav.classList.contains('open') && !nav.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeMenu();
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 680) closeMenu();
   });
 })();
 </script>
