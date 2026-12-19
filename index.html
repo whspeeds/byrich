@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Budi Rich — Profesional KW</title>
+<meta name="description" content="Web parodi Budi Rich / @trimusketer808. Kemasan profesional, isi absurd. Hiburan saja, bukan saran finansial." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef1f6;
+    --ink:#101828; --muted:#5b6b82; --line:#dde3ec;
+    --navy:#0c2340; --navy2:#12315a; --gold:#d99a16; --gold-soft:#fdf3dd;
+    --accent:#0c2340; --accent-ink:#ffffff;
+    --shadow:0 18px 45px rgba(12,35,64,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1120; --surface:#111c30; --surface2:#16243d;
+      --ink:#edf2f8; --muted:#a7b4c8; --line:#243450;
+      --accent:#e8b23a; --accent-ink:#0c2340;
+      --gold-soft:#2a2110;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:16px;min-height:60px}
+  .nav .mark{display:flex;align-items:center;gap:10px;font-family:"Archivo";font-weight:800;letter-spacing:-.01em;text-decoration:none;padding:8px 0}
+  .mark-badge{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#f2c14e;display:grid;place-items:center;font-size:15px;font-weight:900;flex:none}
+  .nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:10px 12px;border-radius:10px}
+  .nav-links a:hover{color:var(--ink);background:var(--surface2)}
+  .parodi-pill{flex:none;font-family:"IBM Plex Mono";font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--gold-soft);color:#8a5d00;border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);padding:6px 10px;border-radius:999px}
+  @media (prefers-color-scheme: dark){ .parodi-pill{color:#f2c14e} }
+  @media (max-width:680px){ .nav-links a:not(.keep){display:none} .nav .mark span.name{display:none} }
+
+  /* ---------- HERO ---------- */
+  .hero{background:
+      radial-gradient(900px 480px at 85% -10%, rgba(217,154,22,.28), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(38,92,168,.45), transparent 60%),
+      linear-gradient(160deg,#0a1e38 0%, #0c2340 55%, #102c52 100%);
+    color:#f4f7fc; position:relative; overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(180deg,black,transparent 92%)}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:64px 20px 72px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;font-weight:600;color:#f2c14e;border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.1);padding:7px 12px;border-radius:999px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#f2c14e}
+  .hero h1{font-size:clamp(44px,7.5vw,78px);font-weight:900;margin:20px 0 6px}
+  .hero h1 .kw{color:#f2c14e;white-space:nowrap}
+  .jabatan{font-size:clamp(17px,2.6vw,22px);font-weight:700;color:#cfe0f5}
+  .tagline{margin-top:14px;font-size:clamp(16px,2.2vw,19px);color:#a9bdd6;max-width:34em}
+  .tagline strong{color:#fff}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:15.5px;padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:transform .15s ease, background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:#e8b23a;color:#0c2340}
+  .btn-gold:hover{background:#f2c14e}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-navy{background:var(--accent);color:var(--accent-ink)}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-outline:hover{background:var(--surface2)}
+  .hero-note{margin-top:16px;font-size:13.5px;color:#8fa5c2}
+  .hero-note b{color:#f2c14e}
+
+  /* kartu nama */
+  .card-stack{position:relative}
+  .idcard{background:#fff;color:#101828;border-radius:20px;padding:26px 26px 68px;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(2deg);position:relative}
+  .idcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .idcard .co{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.12em;color:#8a5d00;font-weight:600}
+  .idcard h3{font-size:26px;font-weight:900;margin-top:14px}
+  .idcard .role{color:#42557a;font-weight:700;font-size:14.5px;margin-top:2px;min-height:44px}
+  .idcard-rows{margin-top:16px;border-top:1px solid #e4e9f2;padding-top:14px;display:grid;gap:8px;font-size:13.5px}
+  .idcard-rows div{display:flex;justify-content:space-between;gap:16px}
+  .idcard-rows span{color:#71809a}
+  .idcard-rows b{text-align:right}
+  .stamp{position:absolute;right:18px;bottom:16px;transform:rotate(-12deg);border:3px solid #c0392b;color:#c0392b;font-family:"Archivo";font-weight:900;font-size:15px;letter-spacing:.06em;padding:5px 12px;border-radius:8px;opacity:.88;background:rgba(255,255,255,.65)}
+  .chart-card{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;transform:rotate(-1deg)}
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#a9bdd6}
+  .chart-head b{color:#fff;font-size:14px}
+  .chart-head .up{color:#5fd68a;font-family:"IBM Plex Mono";font-weight:600}
+  .chart-card svg{display:block;width:100%;height:auto;margin-top:8px}
+  @media (max-width:860px){
+    .hero-in{grid-template-columns:1fr;gap:36px;padding:44px 20px 56px}
+    .card-stack{max-width:460px}
+  }
+
+  /* ---------- TRUSTED ---------- */
+  .trusted{border-bottom:1px solid var(--line);background:var(--surface)}
+  .trusted-in{padding:30px 0 34px;text-align:center}
+  .trusted p{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+  .logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;margin-top:18px}
+  .logos span{font-family:"Archivo";font-weight:800;font-size:17px;color:color-mix(in srgb, var(--muted) 82%, transparent);letter-spacing:-.01em;white-space:nowrap}
+  .logos span i{font-style:normal;color:var(--gold)}
+  .trusted small{display:block;margin-top:16px;color:var(--muted);font-size:12.5px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:72px 0}
+  .sec-head{max-width:640px;margin-bottom:36px}
+  .sec-head .kicker{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--gold)}
+  .sec-head h2{font-size:clamp(30px,4.5vw,42px);font-weight:900;margin:10px 0 12px}
+  .sec-head p{color:var(--muted);font-size:16.5px}
+
+  /* tentang */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  .about-grid .lead{font-size:19px;font-weight:600;line-height:1.65}
+  .about-grid .body{color:var(--muted);margin-top:16px;font-size:16px}
+  .cred{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .cred h3{font-size:16px;font-weight:800;margin-bottom:16px}
+  .cred ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .cred li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .cred li:first-child{border-top:0;padding-top:0}
+  .cred .check{flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold-soft);color:#8a5d00;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+  @media (prefers-color-scheme: dark){ .cred .check{color:#f2c14e} }
+  .cred li b{display:block}
+  .cred li span{color:var(--muted)}
+  .gen{margin-top:22px;background:var(--navy);color:#eef3fb;border-radius:var(--radius);padding:24px}
+  .gen h3{font-size:16px;font-weight:800}
+  .gen p{color:#a9bdd6;font-size:14px;margin-top:6px}
+  .gen-out{font-family:"Archivo";font-weight:800;font-size:clamp(19px,3vw,24px);color:#f2c14e;margin:16px 0;min-height:58px;line-height:1.3}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr} }
+
+  /* layanan */
+  .alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .svc{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--bg);display:flex;flex-direction:column}
+  .svc .num{font-family:"IBM Plex Mono";font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.1em}
+  .svc h3{font-size:22px;font-weight:800;margin:10px 0 8px}
+  .svc>p{color:var(--muted);font-size:15px}
+  .svc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px;font-size:14px}
+  .svc li{display:flex;gap:9px}
+  .svc li::before{content:"—";color:var(--gold);font-weight:800}
+  @media (max-width:760px){ .svc-grid{grid-template-columns:1fr} }
+
+  /* statistik */
+  .stats{background:linear-gradient(150deg,#0a1e38,#12315a);color:#f4f7fc}
+  .stats .sec-head p{color:#a9bdd6}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:var(--radius);padding:26px 22px}
+  .stat .big{font-family:"Archivo";font-weight:900;font-size:clamp(36px,5vw,52px);color:#f2c14e;line-height:1}
+  .stat .label{font-weight:700;margin-top:10px;font-size:15px}
+  .stat .sub{color:#a9bdd6;font-size:13px;margin-top:4px}
+  @media (max-width:860px){ .stat-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:420px){ .stat-grid{grid-template-columns:1fr 1fr;gap:12px} .stat{padding:20px 16px} }
+
+  /* testimoni */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .testi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+  .testi blockquote{margin:14px 0 0;font-size:16px;font-weight:600;line-height:1.6;flex:1}
+  .testi figcaption{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#f2c14e;display:grid;place-items:center;font-family:"Archivo";font-weight:900;font-size:15px;flex:none}
+  .testi figcaption b{display:block;font-size:14.5px;line-height:1.3}
+  .testi figcaption span{color:var(--muted);font-size:12.5px}
+  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr} }
+
+  /* harga */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;position:relative}
+  .plan.featured{background:var(--navy);color:#f4f7fc;border-color:var(--navy);box-shadow:var(--shadow)}
+  .plan .tag{position:absolute;top:-13px;left:24px;background:#e8b23a;color:#0c2340;font-family:"IBM Plex Mono";font-size:11px;font-weight:600;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+  .plan h3{font-size:18px;font-weight:800}
+  .plan .desc{color:var(--muted);font-size:14px;margin-top:6px}
+  .plan.featured .desc{color:#a9bdd6}
+  .price{font-family:"Archivo";font-weight:900;font-size:42px;margin:20px 0 2px;line-height:1}
+  .price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .plan.featured .price small{color:#a9bdd6}
+  .plan ul{list-style:none;margin:20px 0 26px;padding:18px 0 0;border-top:1px dashed var(--line);display:grid;gap:10px;font-size:14.5px;flex:1}
+  .plan.featured ul{border-color:rgba(255,255,255,.22)}
+  .plan li{display:flex;gap:10px}
+  .plan li::before{content:"✓";color:var(--gold);font-weight:900}
+  .plan .btn{width:100%}
+  .price-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px}
+  @media (max-width:860px){ .price-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto} .plan.featured{margin-top:10px} }
+
+  /* faq */
+  .faq{max-width:760px}
+  .faq-item{border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;color:var(--ink);font-weight:700;font-size:16px;padding:18px 20px}
+  .faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:16px;transition:transform .2s ease}
+  .faq-item.open .chev{transform:rotate(45deg)}
+  .faq-a{display:none;padding:0 20px 20px;color:var(--muted);font-size:15px}
+  .faq-item.open .faq-a{display:block}
+
+  /* kontak */
+  .contact{background:linear-gradient(150deg,#0a1e38,#12315a);color:#f4f7fc;border-radius:26px;padding:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .contact h2{font-size:clamp(28px,4.5vw,40px);font-weight:900}
+  .contact p{color:#a9bdd6;margin-top:12px;font-size:16px}
+  .handle-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px}
+  .handle-box .lbl{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.12em;color:#8fa5c2;font-weight:600}
+  .handle{font-family:"Archivo";font-weight:900;font-size:clamp(22px,3.4vw,30px);margin:8px 0 16px;word-break:break-all}
+  .handle-box .row{display:flex;flex-wrap:wrap;gap:10px}
+  .copy-msg{font-size:13px;color:#5fd68a;margin-top:12px;min-height:20px;font-weight:600}
+  @media (max-width:860px){ .contact{grid-template-columns:1fr;padding:32px 24px} }
+
+  footer{padding:40px 0 calc(44px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .disclaimer{border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);background:var(--gold-soft);border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.65}
+  .disclaimer b{font-family:"Archivo"}
+  .foot-line{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin-top:22px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigasi">
+  <div class="wrap nav-in">
+    <a class="mark" href="#atas"><span class="mark-badge">BR</span><span class="name">Budi Rich<span style="color:var(--gold)">.</span></span></a>
+    <div class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq" class="keep">FAQ</a>
+      <span class="parodi-pill">AKUN PARODI</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="atas">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> PARODI &middot; HIBURAN SAJA &middot; BUKAN SERIUS</span>
+      <h1>Budi Rich<br><span class="kw">Profesional KW</span></h1>
+      <p class="jabatan">Entrepreneur &middot; Agency Leader (versi parodi) &middot; Chief Rebahan Officer</p>
+      <p class="tagline"><strong>Building people &amp; peluang</strong> (katanya). Membantu Anda terlihat sibuk, terdengar meyakinkan, dan tetap bisa rebahan tepat waktu.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#harga">Konsultasi Gratis*</a>
+        <a class="btn btn-ghost" href="#layanan">Lihat Layanan</a>
+      </div>
+      <p class="hero-note">*Gratis karena memang <b>tidak ada yang dijual</b>. Ini web parodi untuk @trimusketer808, bukan perusahaan beneran.</p>
+    </div>
+
+    <div class="card-stack" aria-label="Kartu nama parodi">
+      <div class="idcard">
+        <div class="idcard-top">
+          <span class="co">PT SOK PROFESIONAL INDONESIA</span>
+          <span class="co" style="color:#71809a">EST. KEMARIN</span>
+        </div>
+        <h3>Budi Rich</h3>
+        <p class="role" id="roleOut">Founder &amp; CEO, perusahaan beranggotakan 0 orang</p>
+        <div class="idcard-rows">
+          <div><span>Threads</span><b>@trimusketer808</b></div>
+          <div><span>Kantor</span><b>Di mana ada Wi-Fi</b></div>
+          <div><span>Jam operasional</span><b>Setelah ngopi</b></div>
+          <div><span>Status</span><b>Pura-pura sibuk</b></div>
+        </div>
+        <div class="stamp">TIDAK SERIUS</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><b>Pertumbuhan Rebahan</b><span class="up">&#9650; 1.247% (sumber: perasaan)</span></div>
+        <svg viewBox="0 0 420 110" role="img" aria-label="Grafik parodi: garis naik turun lalu melonjak">
+          <polyline points="0,88 45,80 90,92 135,64 180,74 225,48 270,60 315,30 360,38 420,8" fill="none" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="0,88 45,80 90,92 135,64 180,74 225,48 270,60 315,30 360,38 420,8 420,110 0,110" fill="rgba(242,193,78,.14)" stroke="none"/>
+          <circle cx="315" cy="30" r="5" fill="#fff"/>
+          <circle cx="420" cy="8" r="5" fill="#f2c14e"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="trusted">
+  <div class="wrap trusted-in">
+    <p>DIPERCAYA OLEH*</p>
+    <div class="logos">
+      <span>PT Rebahan <i>Sejahtera</i></span>
+      <span>CV Pura-Pura <i>Sibuk</i></span>
+      <span>PT Gajian Cepat <i>Habis</i></span>
+      <span>PT Nanti Dulu <i>Tbk</i></span>
+      <span>CV Meeting Tanpa <i>Agenda</i></span>
+      <span>PT Dompet Tipis <i>Indonesia</i></span>
+    </div>
+    <small>*Semua perusahaan di atas fiktif. Kepercayaan mereka juga fiktif.</small>
+  </div>
+</div>
+
+<main>
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">TENTANG SAYA</span>
+        <h2>Kenalan yuk, biar kelihatan resmi</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p class="lead">Saya Budi Rich, entrepreneur di industri kerja-kerjaan dengan pengalaman lebih dari 12 tahun memimpin tim beranggotakan 0 orang &mdash; dan sejauh ini belum ada satu pun yang resign.</p>
+          <p class="body">Di sini saya berbagi seputar bisnis, leadership, dan proteksi finansial versi parodi: cara terdengar seperti orang penting di meeting, cara menjawab &ldquo;lagi sibuk apa?&rdquo; tanpa benar-benar menjawab, dan cara menjaga gaji tetap habis secara terencana.</p>
+          <p class="body">Visi saya sederhana: menjadi profesional yang kemasannya meyakinkan, isinya menghibur. Misi saya juga sederhana: posting, rebahan, ulangi.</p>
+
+          <div class="gen">
+            <h3>Generator Jabatan KW</h3>
+            <p>Butuh jabatan yang terdengar penting untuk bio Anda? Tekan tombolnya, langsung jadi.</p>
+            <p class="gen-out" id="genOut" aria-live="polite">Chief Executive Rebahan Officer</p>
+            <button class="btn btn-gold" id="genBtn" type="button">Buatkan Jabatan Baru</button>
+          </div>
+        </div>
+
+        <aside class="cred" aria-label="Kredensial parodi">
+          <h3>Kredensial Resmi (KW)</h3>
+          <ul>
+            <li><span class="check">&#10003;</span><div><b>12+ tahun pengalaman rebahan</b><span>Terlatih di kasur, sofa, dan lantai musala.</span></div></li>
+            <li><span class="check">&#10003;</span><div><b>Memimpin 0 karyawan</b><span>Tingkat retensi tim 100%. Tidak ada yang komplain.</span></div></li>
+            <li><span class="check">&#10003;</span><div><b>Sertifikasi &ldquo;Nanti Dulu&rdquo;</b><span>Diterbitkan oleh diri sendiri, berlaku selamanya.</span></div></li>
+            <li><span class="check">&#10003;</span><div><b>Pembicara di 3 grup WhatsApp</b><span>Salah satunya grup keluarga. Tetap dihitung.</span></div></li>
+            <li><span class="check">&#10003;</span><div><b>Omzet khayalan miliaran</b><span>Visi-misi 10 halaman, font Times New Roman.</span></div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">LAYANAN UNGGULAN</span>
+        <h2>Solusi profesional untuk masalah yang tidak profesional</h2>
+        <p>Empat layanan andalan, dirancang dengan serius, disampaikan dengan tidak serius.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="num">LAYANAN 01</span>
+          <h3>Konsultasi Leadership</h3>
+          <p>Belajar memimpin diri sendiri &mdash; bawahan paling susah diatur yang pernah Anda kenal.</p>
+          <ul>
+            <li>Teknik bilang &ldquo;kita follow up ya&rdquo; tanpa follow up</li>
+            <li>Cara terlihat mikir keras saat sebenarnya blank</li>
+            <li>Delegasi tugas ke diri sendiri minggu depan</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="num">LAYANAN 02</span>
+          <h3>Proteksi Finansial (Parodi)</h3>
+          <p>Proteksi dari risiko terbesar keuangan Anda: teman yang tiba-tiba chat &ldquo;bro, pinjem dulu dong&rdquo;.</p>
+          <ul>
+            <li>Template balasan &ldquo;lagi seret juga nih&rdquo; yang sopan</li>
+            <li>Simulasi pura-pura offline selama 3 hari</li>
+            <li>Bukan asuransi. Bukan saran finansial. Cuma lucu-lucuan</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="num">LAYANAN 03</span>
+          <h3>Manajemen Gaji</h3>
+          <p>Biar gaji habisnya terencana dan terdokumentasi, bukan tiba-tiba hilang tanpa jejak.</p>
+          <ul>
+            <li>Anggaran jajan yang realistis (tetap dilanggar)</li>
+            <li>Jadwal &ldquo;bulan ini hemat&rdquo; yang bisa diundur</li>
+            <li>Laporan akhir bulan: &ldquo;kok bisa habis ya?&rdquo;</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <span class="num">LAYANAN 04</span>
+          <h3>Personal Branding Sok Sibuk</h3>
+          <p>Bangun citra profesional di media sosial, bahkan saat aktivitas utama Anda adalah rebahan.</p>
+          <ul>
+            <li>Bio 3 baris yang terdengar seperti CEO</li>
+            <li>Caption &ldquo;hustle&rdquo; untuk foto kopi doang</li>
+            <li>Posting jam 9 pagi, bangun jam 11 siang</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="stats" aria-label="Angka dan statistik parodi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">ANGKA BICARA</span>
+        <h2>Statistik yang sangat meyakinkan*</h2>
+        <p>*Meyakinkan sampai Anda membacanya. Semua angka ini karangan untuk hiburan.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="big"><span data-count="0">0</span></div><div class="label">Karyawan tetap</div><div class="sub">Dan 0 juga yang resign. Stabil.</div></div>
+        <div class="stat"><div class="big"><span data-count="100">0</span>%</div><div class="label">Pura-pura sibuk</div><div class="sub">Terukur sejak buka laptop pertama.</div></div>
+        <div class="stat"><div class="big"><span data-count="1247">0</span>&times;</div><div class="label">Bilang &ldquo;nanti dulu&rdquo;</div><div class="sub">Rekor pribadi, masih terus bertambah.</div></div>
+        <div class="stat"><div class="big"><span data-count="12">0</span> thn</div><div class="label">Pengalaman rebahan</div><div class="sub">Level senior, siap mentoring.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section id="testimoni">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">TESTIMONI</span>
+        <h2>Kata mereka yang fiktif</h2>
+        <p>Semua testimoni di bawah ini karangan. Orangnya tidak ada, perusahaannya tidak ada, kepuasannya juga tidak ada.</p>
+      </div>
+      <div class="testi-grid">
+        <figure class="testi">
+          <div class="stars" aria-label="Bintang lima">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;Berkat Budi, saya jadi tahu gaji saya habis ke mana. Tetap habis sih, tapi sekarang saya tahu.&rdquo;</blockquote>
+          <figcaption><span class="avatar">K</span><div><b>Karyawan PT Rebahan Sejahtera</b><span>Perusahaan fiktif</span></div></figcaption>
+        </figure>
+        <figure class="testi">
+          <div class="stars" aria-label="Bintang lima">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;Dulu saya cuma rebahan. Sekarang saya rebahan dengan visi, misi, dan struktur organisasi.&rdquo;</blockquote>
+          <figcaption><span class="avatar">F</span><div><b>Founder CV Pura-Pura Sibuk</b><span>Perusahaan fiktif</span></div></figcaption>
+        </figure>
+        <figure class="testi">
+          <div class="stars" aria-label="Bintang lima">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;Meeting kami sekarang tanpa agenda, tanpa kesimpulan, tapi presentasinya bagus banget.&rdquo;</blockquote>
+          <figcaption><span class="avatar">M</span><div><b>Manajer CV Meeting Tanpa Agenda</b><span>Perusahaan fiktif</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PAKET &amp; HARGA</span>
+        <h2>Transparan. Saking transparannya, tidak ada yang dijual</h2>
+        <p>Tiga paket dengan isi yang pada dasarnya sama: hiburan gratis di Threads.</p>
+      </div>
+      <div class="price-grid">
+        <article class="plan">
+          <h3>Paket Gratis</h3>
+          <p class="desc">Untuk yang baru kenalan.</p>
+          <div class="price">Rp0 <small>/ selamanya</small></div>
+          <ul>
+            <li>Baca postingan receh tiap hari</li>
+            <li>Parodi profesi jujur 2&ndash;3&times; seminggu</li>
+            <li>Boleh ketawa, boleh tidak</li>
+          </ul>
+          <a class="btn btn-outline" href="#kontak">Mulai Gratis</a>
+        </article>
+        <article class="plan featured">
+          <span class="tag">PALING LARIS*</span>
+          <h3>Paket Premium</h3>
+          <p class="desc">Untuk yang merasa spesial.</p>
+          <div class="price">Rp0 <small>/ selamanya juga</small></div>
+          <ul>
+            <li>Semua isi Paket Gratis</li>
+            <li>Perasaan eksklusif (tidak berdasar)</li>
+            <li>Prioritas dibalas kalau sempat</li>
+            <li>Sertifikat KW, cetak sendiri</li>
+          </ul>
+          <a class="btn btn-gold" href="#kontak">Ambil Premium</a>
+        </article>
+        <article class="plan">
+          <h3>Paket Sultan</h3>
+          <p class="desc">Untuk yang dompetnya tebal.</p>
+          <div class="price">Rp99rb <small>/ tidak dijual</small></div>
+          <ul>
+            <li>Isinya sama persis dengan Gratis</li>
+            <li>Tapi namanya Sultan</li>
+            <li>Tidak bisa dibeli, uang Anda aman</li>
+          </ul>
+          <a class="btn btn-outline" href="#faq">Kenapa Tidak Dijual?</a>
+        </article>
+      </div>
+      <p class="price-note">*Paling laris karena gratis. Tidak ada form pembayaran di halaman ini, dan tidak akan ada.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>Pertanyaan yang sering ditanyakan (oleh diri sendiri)</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">Apakah ini serius?<span class="chev">+</span></button>
+          <div class="faq-a">Tidak. Ini akun dan web parodi untuk hiburan. Kemasannya saja yang profesional, isinya sengaja absurd.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Apakah Budi beneran agency leader?<span class="chev">+</span></button>
+          <div class="faq-a">Bukan. Jabatan di halaman ini karangan semua. Budi tidak mengklaim bekerja di perusahaan asuransi atau agency mana pun.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa konsultasi beneran?<span class="chev">+</span></button>
+          <div class="faq-a">Bisa ngobrol santai di Threads, tapi jawabannya jangan dijadikan saran finansial, bisnis, atau karier beneran. Untuk urusan serius, konsultasilah ke profesional sungguhan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Kenapa Paket Sultan tidak bisa dibeli?<span class="chev">+</span></button>
+          <div class="faq-a">Karena memang tidak ada produknya. Semua paket isinya sama: postingan hiburan gratis. Uang Anda lebih baik buat jajan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Perusahaan &ldquo;Dipercaya oleh&rdquo; itu beneran?<span class="chev">+</span></button>
+          <div class="faq-a">Fiktif semua. PT Rebahan Sejahtera dan kawan-kawannya hanya ada di halaman ini dan di imajinasi kita bersama.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Siap terlihat profesional padahal tidak?</h2>
+          <p>Ikuti keseharian Profesional KW di Threads: teks relatable receh dicampur parodi profesi jujur. Gratis, tanpa daftar, tanpa janji kaya.</p>
+        </div>
+        <div class="handle-box">
+          <span class="lbl">THREADS RESMI (KW)</span>
+          <div class="handle">@trimusketer808</div>
+          <div class="row">
+            <button class="btn btn-gold" id="copyBtn" type="button">Salin Username</button>
+            <a class="btn btn-ghost" href="#faq">Baca FAQ Dulu</a>
+          </div>
+          <p class="copy-msg" id="copyMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <b>Disclaimer parodi:</b> Budi Rich adalah persona parodi untuk hiburan semata. Budi Rich / @trimusketer808 bukan perusahaan, bukan agency, dan tidak menawarkan jasa, produk, polis, atau saran finansial apa pun. Semua jabatan, perusahaan, statistik, testimoni, dan harga di halaman ini fiktif. Jangan jadikan isi halaman ini sebagai dasar keputusan keuangan atau bisnis.
+    </div>
+    <div class="foot-line">
+      <span>&copy; Budi Rich Profesional KW &mdash; PT Sok Profesional Indonesia (fiktif)</span>
+      <span class="mono">KEMASAN PRO &middot; ISI ABSURD</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Generator jabatan KW
+  var titles = [
+    "Chief Executive Rebahan Officer",
+    "Vice President of Pura-Pura Sibuk",
+    "Head of Nanti Dulu Department",
+    "Senior Manager, Divisi Meeting Tanpa Agenda",
+    "Director of Gajian Cepat Habis",
+    "Chief Dompet Tipis Officer",
+    "Leadership Coach untuk Diri Sendiri",
+    "Founder & CEO, Tim Beranggotakan 0 Orang",
+    "Agency Leader (versi parodi)",
+    "Global Head of Chat Cuma Dibaca Doang",
+    "Principal Consultant, Urusan Sok Sibuk",
+    "Chief Hustle Officer, Jam Kerja Setelah Ngopi"
+  ];
+  var genOut = document.getElementById('genOut');
+  var roleOut = document.getElementById('roleOut');
+  var last = 0;
+  document.getElementById('genBtn').addEventListener('click', function(){
+    var i;
+    do { i = Math.floor(Math.random() * titles.length); } while (i === last);
+    last = i;
+    genOut.textContent = titles[i];
+    roleOut.textContent = titles[i];
+  });
+
+  // FAQ accordion
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      items.forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if (!wasOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Counter statistik
+  var counters = document.querySelectorAll('[data-count]');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n){ return n.toLocaleString('id-ID'); }
+  function animate(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduced || target === 0){ el.textContent = fmt(target); return; }
+    var start = null, dur = 1300;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ animate(e.target); io.unobserve(e.target); }
+      });
+    }, {threshold: .4});
+    counters.forEach(function(c){ io.observe(c); });
+  } else {
+    counters.forEach(animate);
+  }
+
+  // Salin username
+  var copyBtn = document.getElementById('copyBtn');
+  var copyMsg = document.getElementById('copyMsg');
+  copyBtn.addEventListener('click', function(){
+    var text = '@trimusketer808';
+    function done(){ copyMsg.textContent = 'Tersalin! Tinggal tempel di pencarian Threads.'; }
+    function fail(){ copyMsg.textContent = 'Gagal menyalin otomatis — ketik manual ya: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
