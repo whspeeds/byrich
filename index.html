@@ -30,6 +30,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -67,10 +68,11 @@
     background-size:44px 44px;
     mask-image:linear-gradient(180deg,black,transparent 92%)}
   .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:64px 20px 72px;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;font-weight:600;color:#f2c14e;border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.1);padding:7px 12px;border-radius:999px}
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#f2c14e}
-  .hero h1{font-size:clamp(44px,7.5vw,78px);font-weight:900;margin:20px 0 6px}
-  .hero h1 .kw{color:#f2c14e;white-space:nowrap}
+  .hero-in>*{min-width:0}
+  .eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;text-align:left;line-height:1.6;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;font-weight:600;color:#f2c14e;border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.1);padding:7px 12px;border-radius:999px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#f2c14e;flex:none}
+  .hero h1{font-size:clamp(34px,7.5vw,78px);font-weight:900;margin:20px 0 6px;overflow-wrap:break-word}
+  .hero h1 .kw{color:#f2c14e;white-space:normal}
   .jabatan{font-size:clamp(17px,2.6vw,22px);font-weight:700;color:#cfe0f5}
   .tagline{margin-top:14px;font-size:clamp(16px,2.2vw,19px);color:#a9bdd6;max-width:34em}
   .tagline strong{color:#fff}
@@ -107,6 +109,23 @@
   @media (max-width:860px){
     .hero-in{grid-template-columns:1fr;gap:36px;padding:44px 20px 56px}
     .card-stack{max-width:460px}
+  }
+  @media (max-width:680px){
+    section{padding:56px 0}
+    .hero-in{padding:36px 20px 48px;gap:28px}
+    .eyebrow{font-size:11px;letter-spacing:.06em;padding:6px 10px}
+    .hero h1{font-size:clamp(32px,9vw,40px)}
+    .jabatan{font-size:17px}
+    .tagline{font-size:16px}
+    .hero-cta{flex-direction:column}
+    .hero-cta .btn{width:100%}
+    .idcard{padding:22px 20px 64px}
+    .idcard h3{font-size:24px}
+    .parodi-pill{font-size:10px;padding:5px 8px}
+  }
+  @media (max-width:420px){
+    .stat .big{font-size:32px}
+    .contact{padding:28px 20px}
   }
 
   /* ---------- TRUSTED ---------- */
